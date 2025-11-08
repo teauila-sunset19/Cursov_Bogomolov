@@ -1,0 +1,444 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+  <!-- EF Runtime content -->
+  <edmx:Runtime>
+    <!-- SSDL content -->
+    <edmx:StorageModels>
+      <Schema Namespace="Хранилище Ture_agenstModel" Provider="System.Data.SqlClient" ProviderManifestToken="2012" Alias="Self" xmlns:store="http://schemas.microsoft.com/ado/2007/12/edm/EntityStoreSchemaGenerator" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm/ssdl">
+        <EntityType Name="Hotelhouse">
+          <Key>
+            <PropertyRef Name="ID_Hotelhouse" />
+          </Key>
+          <Property Name="ID_Hotelhouse" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Hotelhouse_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Country" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Address_Hotel" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="20" Nullable="false" />
+          <Property Name="Count_Rooms" Type="int" Nullable="false" />
+          <Property Name="Hotel_pool" Type="nvarchar" MaxLength="4" />
+          <Property Name="Medical_services" Type="nvarchar" MaxLength="4" />
+          <Property Name="Spa" Type="nvarchar" MaxLength="4" />
+          <Property Name="Hotel_level" Type="int" />
+          <Property Name="Distance_sea" Type="int" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Klient">
+          <Key>
+            <PropertyRef Name="ID_klient" />
+          </Key>
+          <Property Name="ID_klient" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="First_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Last_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Middle_Name" Type="nvarchar" MaxLength="50" />
+          <Property Name="Passport_Number" Type="nvarchar" MaxLength="10" Nullable="false" />
+          <Property Name="Birthdate" Type="date" Nullable="false" />
+          <Property Name="City" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Address_Klient" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Telephone" Type="nvarchar" MaxLength="20" />
+        </EntityType>
+        <EntityType Name="Travelpackage">
+          <Key>
+            <PropertyRef Name="ID_Travelpackage" />
+          </Key>
+          <Property Name="ID_Travelpackage" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Hotelhouse" Type="int" Nullable="false" />
+          <Property Name="ID_Type" Type="int" Nullable="false" />
+          <Property Name="ID_klient" Type="int" />
+          <Property Name="ID_Trip" Type="int" Nullable="false" />
+          <Property Name="Date_in" Type="date" Nullable="false" />
+          <Property Name="Date_out" Type="date" Nullable="false" />
+          <Property Name="Have_children" Type="nvarchar" MaxLength="4" Nullable="false" />
+          <Property Name="Medical_services" Type="nvarchar" MaxLength="4" Nullable="false" />
+          <Property Name="Count_people" Type="int" Nullable="false" />
+          <Property Name="Cost" Type="money" Nullable="false" />
+          <Property Name="Amount" Type="money" Nullable="false" />
+        </EntityType>
+        <EntityType Name="Trip">
+          <Key>
+            <PropertyRef Name="ID_Trip" />
+          </Key>
+          <Property Name="ID_Trip" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="Trip_Name" Type="nvarchar" MaxLength="50" Nullable="false" />
+          <Property Name="Transport" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Housing_category" Type="nvarchar" MaxLength="40" Nullable="false" />
+          <Property Name="Type_food" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Trip_price" Type="money" Nullable="false" />
+          <Property Name="Photo" Type="nvarchar" MaxLength="50" />
+        </EntityType>
+        <EntityType Name="TypeHouse">
+          <Key>
+            <PropertyRef Name="ID_Type" />
+          </Key>
+          <Property Name="ID_Type" Type="int" StoreGeneratedPattern="Identity" Nullable="false" />
+          <Property Name="ID_Hotelhouse" Type="int" Nullable="false" />
+          <Property Name="TypeHouse_Name" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Housing_Category" Type="nvarchar" MaxLength="30" Nullable="false" />
+          <Property Name="Description_Rooms" Type="nvarchar" MaxLength="150" />
+          <Property Name="Cost_Rooms" Type="money" Nullable="false" />
+        </EntityType>
+        <Association Name="FK__TypeHouse__Cost___534D60F1">
+          <End Role="Hotelhouse" Type="Self.Hotelhouse" Multiplicity="1" />
+          <End Role="TypeHouse" Type="Self.TypeHouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotelhouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Principal>
+            <Dependent Role="TypeHouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Hotelhouse">
+          <End Role="Hotelhouse" Type="Self.Hotelhouse" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotelhouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Klient">
+          <End Role="Klient" Type="Self.Klient" Multiplicity="0..1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Klient">
+              <PropertyRef Name="ID_klient" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_klient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Trip">
+          <End Role="Trip" Type="Self.Trip" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Trip">
+              <PropertyRef Name="ID_Trip" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Trip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_TypeHouse">
+          <End Role="TypeHouse" Type="Self.TypeHouse" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeHouse">
+              <PropertyRef Name="ID_Type" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Хранилище Ture_agenstModelContainer">
+          <EntitySet Name="Hotelhouse" EntityType="Self.Hotelhouse" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Klient" EntityType="Self.Klient" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Travelpackage" EntityType="Self.Travelpackage" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="Trip" EntityType="Self.Trip" Schema="dbo" store:Type="Tables" />
+          <EntitySet Name="TypeHouse" EntityType="Self.TypeHouse" Schema="dbo" store:Type="Tables" />
+          <AssociationSet Name="FK__TypeHouse__Cost___534D60F1" Association="Self.FK__TypeHouse__Cost___534D60F1">
+            <End Role="Hotelhouse" EntitySet="Hotelhouse" />
+            <End Role="TypeHouse" EntitySet="TypeHouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Hotelhouse" Association="Self.FK_Travelpackage_Hotelhouse">
+            <End Role="Hotelhouse" EntitySet="Hotelhouse" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Klient" Association="Self.FK_Travelpackage_Klient">
+            <End Role="Klient" EntitySet="Klient" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Trip" Association="Self.FK_Travelpackage_Trip">
+            <End Role="Trip" EntitySet="Trip" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_TypeHouse" Association="Self.FK_Travelpackage_TypeHouse">
+            <End Role="TypeHouse" EntitySet="TypeHouse" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:StorageModels>
+    <!-- CSDL content -->
+    <edmx:ConceptualModels>
+      <Schema Namespace="Ture_agenstModel" Alias="Self" annotation:UseStrongSpatialTypes="false" xmlns:annotation="http://schemas.microsoft.com/ado/2009/02/edm/annotation" xmlns:customannotation="http://schemas.microsoft.com/ado/2013/11/edm/customannotation" xmlns="http://schemas.microsoft.com/ado/2009/11/edm">
+        <EntityType Name="Hotelhouse">
+          <Key>
+            <PropertyRef Name="ID_Hotelhouse" />
+          </Key>
+          <Property Name="ID_Hotelhouse" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Hotelhouse_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Country" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="City" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address_Hotel" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Count_Rooms" Type="Int32" Nullable="false" />
+          <Property Name="Hotel_pool" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Medical_services" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Spa" Type="String" MaxLength="4" FixedLength="false" Unicode="true" />
+          <Property Name="Hotel_level" Type="Int32" />
+          <Property Name="Distance_sea" Type="Int32" Nullable="false" />
+          <NavigationProperty Name="TypeHouse" Relationship="Self.FK__TypeHouse__Cost___534D60F1" FromRole="Hotelhouse" ToRole="TypeHouse" />
+          <NavigationProperty Name="Travelpackage" Relationship="Self.FK_Travelpackage_Hotelhouse" FromRole="Hotelhouse" ToRole="Travelpackage" />
+        </EntityType>
+        <EntityType Name="Klient">
+          <Key>
+            <PropertyRef Name="ID_klient" />
+          </Key>
+          <Property Name="ID_klient" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="First_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Last_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Middle_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <Property Name="Passport_Number" Type="String" MaxLength="10" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Birthdate" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="City" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Address_Klient" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Telephone" Type="String" MaxLength="20" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Travelpackage" Relationship="Self.FK_Travelpackage_Klient" FromRole="Klient" ToRole="Travelpackage" />
+        </EntityType>
+        <EntityType Name="Travelpackage">
+          <Key>
+            <PropertyRef Name="ID_Travelpackage" />
+          </Key>
+          <Property Name="ID_Travelpackage" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Hotelhouse" Type="Int32" Nullable="false" />
+          <Property Name="ID_Type" Type="Int32" Nullable="false" />
+          <Property Name="ID_klient" Type="Int32" />
+          <Property Name="ID_Trip" Type="Int32" Nullable="false" />
+          <Property Name="Date_in" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Date_out" Type="DateTime" Nullable="false" Precision="0" />
+          <Property Name="Have_children" Type="String" MaxLength="4" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Medical_services" Type="String" MaxLength="4" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Count_people" Type="Int32" Nullable="false" />
+          <Property Name="Cost" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="Amount" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <NavigationProperty Name="Hotelhouse" Relationship="Self.FK_Travelpackage_Hotelhouse" FromRole="Travelpackage" ToRole="Hotelhouse" />
+          <NavigationProperty Name="Klient" Relationship="Self.FK_Travelpackage_Klient" FromRole="Travelpackage" ToRole="Klient" />
+          <NavigationProperty Name="Trip" Relationship="Self.FK_Travelpackage_Trip" FromRole="Travelpackage" ToRole="Trip" />
+          <NavigationProperty Name="TypeHouse" Relationship="Self.FK_Travelpackage_TypeHouse" FromRole="Travelpackage" ToRole="TypeHouse" />
+        </EntityType>
+        <EntityType Name="Trip">
+          <Key>
+            <PropertyRef Name="ID_Trip" />
+          </Key>
+          <Property Name="ID_Trip" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="Trip_Name" Type="String" MaxLength="50" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Transport" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Housing_category" Type="String" MaxLength="40" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Type_food" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Trip_price" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <Property Name="Photo" Type="String" MaxLength="50" FixedLength="false" Unicode="true" />
+          <NavigationProperty Name="Travelpackage" Relationship="Self.FK_Travelpackage_Trip" FromRole="Trip" ToRole="Travelpackage" />
+        </EntityType>
+        <EntityType Name="TypeHouse">
+          <Key>
+            <PropertyRef Name="ID_Type" />
+          </Key>
+          <Property Name="ID_Type" Type="Int32" Nullable="false" annotation:StoreGeneratedPattern="Identity" />
+          <Property Name="ID_Hotelhouse" Type="Int32" Nullable="false" />
+          <Property Name="TypeHouse_Name" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Housing_Category" Type="String" MaxLength="30" FixedLength="false" Unicode="true" Nullable="false" />
+          <Property Name="Description_Rooms" Type="String" MaxLength="150" FixedLength="false" Unicode="true" />
+          <Property Name="Cost_Rooms" Type="Decimal" Precision="19" Scale="4" Nullable="false" />
+          <NavigationProperty Name="Hotelhouse" Relationship="Self.FK__TypeHouse__Cost___534D60F1" FromRole="TypeHouse" ToRole="Hotelhouse" />
+          <NavigationProperty Name="Travelpackage" Relationship="Self.FK_Travelpackage_TypeHouse" FromRole="TypeHouse" ToRole="Travelpackage" />
+        </EntityType>
+        <Association Name="FK__TypeHouse__Cost___534D60F1">
+          <End Role="Hotelhouse" Type="Self.Hotelhouse" Multiplicity="1" />
+          <End Role="TypeHouse" Type="Self.TypeHouse" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotelhouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Principal>
+            <Dependent Role="TypeHouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Hotelhouse">
+          <End Role="Hotelhouse" Type="Self.Hotelhouse" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Hotelhouse">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Hotelhouse" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Klient">
+          <End Role="Klient" Type="Self.Klient" Multiplicity="0..1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Klient">
+              <PropertyRef Name="ID_klient" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_klient" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_Trip">
+          <End Role="Trip" Type="Self.Trip" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="Trip">
+              <PropertyRef Name="ID_Trip" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Trip" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <Association Name="FK_Travelpackage_TypeHouse">
+          <End Role="TypeHouse" Type="Self.TypeHouse" Multiplicity="1" />
+          <End Role="Travelpackage" Type="Self.Travelpackage" Multiplicity="*" />
+          <ReferentialConstraint>
+            <Principal Role="TypeHouse">
+              <PropertyRef Name="ID_Type" />
+            </Principal>
+            <Dependent Role="Travelpackage">
+              <PropertyRef Name="ID_Type" />
+            </Dependent>
+          </ReferentialConstraint>
+        </Association>
+        <EntityContainer Name="Ture_agenstEntities2" annotation:LazyLoadingEnabled="true">
+          <EntitySet Name="Hotelhouse" EntityType="Self.Hotelhouse" />
+          <EntitySet Name="Klient" EntityType="Self.Klient" />
+          <EntitySet Name="Travelpackage" EntityType="Self.Travelpackage" />
+          <EntitySet Name="Trip" EntityType="Self.Trip" />
+          <EntitySet Name="TypeHouse" EntityType="Self.TypeHouse" />
+          <AssociationSet Name="FK__TypeHouse__Cost___534D60F1" Association="Self.FK__TypeHouse__Cost___534D60F1">
+            <End Role="Hotelhouse" EntitySet="Hotelhouse" />
+            <End Role="TypeHouse" EntitySet="TypeHouse" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Hotelhouse" Association="Self.FK_Travelpackage_Hotelhouse">
+            <End Role="Hotelhouse" EntitySet="Hotelhouse" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Klient" Association="Self.FK_Travelpackage_Klient">
+            <End Role="Klient" EntitySet="Klient" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_Trip" Association="Self.FK_Travelpackage_Trip">
+            <End Role="Trip" EntitySet="Trip" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+          <AssociationSet Name="FK_Travelpackage_TypeHouse" Association="Self.FK_Travelpackage_TypeHouse">
+            <End Role="TypeHouse" EntitySet="TypeHouse" />
+            <End Role="Travelpackage" EntitySet="Travelpackage" />
+          </AssociationSet>
+        </EntityContainer>
+      </Schema>
+    </edmx:ConceptualModels>
+    <!-- C-S mapping content -->
+    <edmx:Mappings>
+      <Mapping Space="C-S" xmlns="http://schemas.microsoft.com/ado/2009/11/mapping/cs">
+        <EntityContainerMapping StorageEntityContainer="Хранилище Ture_agenstModelContainer" CdmEntityContainer="Ture_agenstEntities2">
+          <EntitySetMapping Name="Hotelhouse">
+            <EntityTypeMapping TypeName="Ture_agenstModel.Hotelhouse">
+              <MappingFragment StoreEntitySet="Hotelhouse">
+                <ScalarProperty Name="ID_Hotelhouse" ColumnName="ID_Hotelhouse" />
+                <ScalarProperty Name="Hotelhouse_Name" ColumnName="Hotelhouse_Name" />
+                <ScalarProperty Name="Country" ColumnName="Country" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address_Hotel" ColumnName="Address_Hotel" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+                <ScalarProperty Name="Count_Rooms" ColumnName="Count_Rooms" />
+                <ScalarProperty Name="Hotel_pool" ColumnName="Hotel_pool" />
+                <ScalarProperty Name="Medical_services" ColumnName="Medical_services" />
+                <ScalarProperty Name="Spa" ColumnName="Spa" />
+                <ScalarProperty Name="Hotel_level" ColumnName="Hotel_level" />
+                <ScalarProperty Name="Distance_sea" ColumnName="Distance_sea" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Klient">
+            <EntityTypeMapping TypeName="Ture_agenstModel.Klient">
+              <MappingFragment StoreEntitySet="Klient">
+                <ScalarProperty Name="ID_klient" ColumnName="ID_klient" />
+                <ScalarProperty Name="First_Name" ColumnName="First_Name" />
+                <ScalarProperty Name="Last_Name" ColumnName="Last_Name" />
+                <ScalarProperty Name="Middle_Name" ColumnName="Middle_Name" />
+                <ScalarProperty Name="Passport_Number" ColumnName="Passport_Number" />
+                <ScalarProperty Name="Birthdate" ColumnName="Birthdate" />
+                <ScalarProperty Name="City" ColumnName="City" />
+                <ScalarProperty Name="Address_Klient" ColumnName="Address_Klient" />
+                <ScalarProperty Name="Telephone" ColumnName="Telephone" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Travelpackage">
+            <EntityTypeMapping TypeName="Ture_agenstModel.Travelpackage">
+              <MappingFragment StoreEntitySet="Travelpackage">
+                <ScalarProperty Name="ID_Travelpackage" ColumnName="ID_Travelpackage" />
+                <ScalarProperty Name="ID_Hotelhouse" ColumnName="ID_Hotelhouse" />
+                <ScalarProperty Name="ID_Type" ColumnName="ID_Type" />
+                <ScalarProperty Name="ID_klient" ColumnName="ID_klient" />
+                <ScalarProperty Name="ID_Trip" ColumnName="ID_Trip" />
+                <ScalarProperty Name="Date_in" ColumnName="Date_in" />
+                <ScalarProperty Name="Date_out" ColumnName="Date_out" />
+                <ScalarProperty Name="Have_children" ColumnName="Have_children" />
+                <ScalarProperty Name="Medical_services" ColumnName="Medical_services" />
+                <ScalarProperty Name="Count_people" ColumnName="Count_people" />
+                <ScalarProperty Name="Cost" ColumnName="Cost" />
+                <ScalarProperty Name="Amount" ColumnName="Amount" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="Trip">
+            <EntityTypeMapping TypeName="Ture_agenstModel.Trip">
+              <MappingFragment StoreEntitySet="Trip">
+                <ScalarProperty Name="ID_Trip" ColumnName="ID_Trip" />
+                <ScalarProperty Name="Trip_Name" ColumnName="Trip_Name" />
+                <ScalarProperty Name="Transport" ColumnName="Transport" />
+                <ScalarProperty Name="Housing_category" ColumnName="Housing_category" />
+                <ScalarProperty Name="Type_food" ColumnName="Type_food" />
+                <ScalarProperty Name="Trip_price" ColumnName="Trip_price" />
+                <ScalarProperty Name="Photo" ColumnName="Photo" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+          <EntitySetMapping Name="TypeHouse">
+            <EntityTypeMapping TypeName="Ture_agenstModel.TypeHouse">
+              <MappingFragment StoreEntitySet="TypeHouse">
+                <ScalarProperty Name="ID_Type" ColumnName="ID_Type" />
+                <ScalarProperty Name="ID_Hotelhouse" ColumnName="ID_Hotelhouse" />
+                <ScalarProperty Name="TypeHouse_Name" ColumnName="TypeHouse_Name" />
+                <ScalarProperty Name="Housing_Category" ColumnName="Housing_Category" />
+                <ScalarProperty Name="Description_Rooms" ColumnName="Description_Rooms" />
+                <ScalarProperty Name="Cost_Rooms" ColumnName="Cost_Rooms" />
+              </MappingFragment>
+            </EntityTypeMapping>
+          </EntitySetMapping>
+        </EntityContainerMapping>
+      </Mapping>
+    </edmx:Mappings>
+  </edmx:Runtime>
+  <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <Connection>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="MetadataArtifactProcessing" Value="EmbedInOutputAssembly" />
+      </DesignerInfoPropertySet>
+    </Connection>
+    <Options>
+      <DesignerInfoPropertySet>
+        <DesignerProperty Name="ValidateOnBuild" Value="true" />
+        <DesignerProperty Name="EnablePluralization" Value="false" />
+        <DesignerProperty Name="IncludeForeignKeysInModel" Value="true" />
+        <DesignerProperty Name="UseLegacyProvider" Value="false" />
+        <DesignerProperty Name="CodeGenerationStrategy" Value="Нет" />
+      </DesignerInfoPropertySet>
+    </Options>
+    <!-- Diagram content (shape and connector positions) -->
+    <Diagrams></Diagrams>
+  </Designer>
+</edmx:Edmx>

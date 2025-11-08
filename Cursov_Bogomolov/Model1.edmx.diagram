@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<edmx:Edmx Version="3.0" xmlns:edmx="http://schemas.microsoft.com/ado/2009/11/edmx">
+ <!-- EF Designer content (DO NOT EDIT MANUALLY BELOW HERE) -->
+  <edmx:Designer xmlns="http://schemas.microsoft.com/ado/2009/11/edmx">
+    <!-- Diagram content (shape and connector positions) -->
+    <edmx:Diagrams>
+      <Diagram DiagramId="64c71e86c8584683ad035a773a543137" Name="Diagram1">
+        <EntityTypeShape EntityType="Ture_agenstModel.Hotelhouse" Width="1.5" PointX="0.75" PointY="1.25" IsExpanded="true" />
+        <EntityTypeShape EntityType="Ture_agenstModel.Klient" Width="1.5" PointX="3" PointY="6.75" IsExpanded="true" />
+        <EntityTypeShape EntityType="Ture_agenstModel.Travelpackage" Width="1.5" PointX="5.25" PointY="1" IsExpanded="true" />
+        <EntityTypeShape EntityType="Ture_agenstModel.Trip" Width="1.5" PointX="3" PointY="10.5" IsExpanded="true" />
+        <EntityTypeShape EntityType="Ture_agenstModel.TypeHouse" Width="1.5" PointX="3" PointY="1.75" IsExpanded="true" />
+        <AssociationConnector Association="Ture_agenstModel.FK__TypeHouse__Cost___534D60F1" ManuallyRouted="false" />
+        <AssociationConnector Association="Ture_agenstModel.FK_Travelpackage_Hotelhouse" ManuallyRouted="false" />
+        <AssociationConnector Association="Ture_agenstModel.FK_Travelpackage_Klient" ManuallyRouted="false" />
+        <AssociationConnector Association="Ture_agenstModel.FK_Travelpackage_Trip" ManuallyRouted="false" />
+        <AssociationConnector Association="Ture_agenstModel.FK_Travelpackage_TypeHouse" ManuallyRouted="false" />
+      </Diagram>
+    </edmx:Diagrams>
+  </edmx:Designer>
+</edmx:Edmx>
